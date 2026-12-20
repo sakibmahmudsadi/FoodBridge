@@ -71,4 +71,8 @@ export class DeliveryRecord {
 
   @Column({ name: 'dispute_reason', type: 'text', nullable: true })
   disputeReason: string | null;
+
+  // Proof-of-delivery photo uploaded by the volunteer (path under /uploads).
+  @Column({ name: 'proof_photo_path', type: 'text', nullable: true })
+  proofPhotoPath: string | null;
 }

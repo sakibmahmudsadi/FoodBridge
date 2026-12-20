@@ -27,7 +27,7 @@ export class DeliveryRecordsService {
   ) {}
 
   // A volunteer reports the amount delivered after recording pickup.
-  async report(volunteerId: string, assignmentId: string, dto: ReportDeliveryDto) {
+  async report(volunteerId: string, assignmentId: string, dto: ReportDeliveryDto, proofPhotoPath: string | null = null) {
     const queryRunner = this.dataSource.createQueryRunner();
     let deliveryId = '';
 
@@ -102,6 +102,7 @@ export class DeliveryRecordsService {
         recipientName: dto.recipientName,
         reportedAt: now,
         status: DeliveryStatus.REPORTED,
+        proofPhotoPath,
       });
       await queryRunner.manager.save(record);
       deliveryId = record.id;
@@ -256,6 +257,7 @@ export class DeliveryRecordsService {
       confirmedById: delivery.confirmedById,
       confirmedAt: delivery.confirmedAt,
       disputeReason: delivery.disputeReason,
+      proofPhotoPath: delivery.proofPhotoPath,
     };
   }
 }
